@@ -46,8 +46,22 @@ mark{background:linear-gradient(transparent 55%,var(--mark) 55%);color:inherit;p
 .ts h3{font-size:17px;margin-bottom:6px}
 .ts p{margin:0;color:#3d4247}
 .ts .k{color:var(--mute);font-size:14px;margin-right:6px}
+.chart{margin:0 0 48px}
+.cr{display:grid;grid-template-columns:13em minmax(0,1fr);gap:14px;align-items:center;padding:4px 0}
+.cr .l{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#3d4247}
+.cr.b .l{font-weight:700;color:var(--ink)}
+.cr .t{position:relative;height:14px}
+.cr .t i{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
+.cr .t b{position:absolute;top:3px;bottom:3px;border-radius:2px;background:#9fb4d6}
+.cr.b .t b{background:var(--link)}
+.cr.sk .t b{background:#1d1f22}
+.cr.go .t b{border-radius:2px 0 0 2px;-webkit-mask:linear-gradient(90deg,#000 70%,transparent);mask:linear-gradient(90deg,#000 70%,transparent)}
+.ax{padding-bottom:6px}
+.tk{position:relative;height:18px;font-size:13px;color:var(--mute)}
+.tk span{position:absolute;transform:translateX(-50%)}
+.cap{font-size:13px;color:var(--mute);margin-top:10px}
 footer{margin-top:72px;color:var(--mute);font-size:14px}
-@media(max-width:560px){main{padding-top:48px}h1{font-size:28px}.skills{grid-template-columns:minmax(0,1fr);gap:0}.skills dd{margin-bottom:10px}}
+@media(max-width:560px){main{padding-top:48px}h1{font-size:28px}.skills{grid-template-columns:minmax(0,1fr);gap:0}.skills dd{margin-bottom:10px}.cr{grid-template-columns:8em minmax(0,1fr);gap:8px}.cr .l{font-size:13px}.tk{font-size:12px}}
 </style>
 </head>
 <body>
@@ -74,6 +88,11 @@ footer{margin-top:72px;color:var(--mute);font-size:14px}
 </dl>
 
 <h2>경력</h2>
+<div class="chart">
+  <div class="cr ax"><span></span><div class="tk" id="tk"></div></div>
+  <div id="chart"></div>
+  <p class="cap">막대가 겹치는 기간은 프로젝트를 병행했습니다. 파란색은 대표 프로젝트, 검은색은 현재 진행 중인 SK렌터카 업무입니다.</p>
+</div>
 <div id="career"></div>
 
 <h2>문제 해결 기록</h2>
@@ -124,6 +143,13 @@ const C=[
  ]}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const mo=s=>{const[y,m]=s.split(".").map(Number);return (y-2018)*12+m-11};
+const END=mo("2026.12")+1,pc=v=>(v/END*100).toFixed(2)+"%";
+const YR=[2019,2020,2021,2022,2023,2024,2025,2026],lines=YR.map(y=>`<i style="left:${pc(mo(y+".01"))}"></i>`).join("");
+document.getElementById("tk").innerHTML=YR.map(y=>`<span style="left:${pc(mo(y+".01"))}">${y}</span>`).join("");
+const F=C.flatMap(g=>g.pj.map(p=>{const[a,b]=p.per.split("~").map(x=>x.trim());const go=!/^\d/.test(b);return{...p,sk:g.co==="SK렌터카",go,a:mo(a),z:go?END:mo(b)+1}})).sort((x,y)=>x.a-y.a);
+const nm=p=>p.n.replace(/ 구축$/,"").replace("영업정보시스템 ","영업정보 ").replace(" · 공모전 접수 시스템"," · 공모전");
+document.getElementById("chart").innerHTML=F.map(p=>`<div class="cr${p.best?" b":""}${p.sk?" sk":""}${p.go?" go":""}" title="${esc(p.n+" · "+p.per)}"><span class="l">${esc(nm(p))}</span><div class="t">${lines}<b style="left:${pc(p.a)};width:${pc(Math.max(p.z-p.a,1.5))}"></b></div></div>`).join("");
 document.getElementById("career").innerHTML=C.map(g=>`<section class="co"><header><h3>${esc(g.co)}${g.note?` <span>· ${esc(g.note)}</span>`:""}</h3><span>${esc(g.per)}</span></header>${g.desc?`<p>${esc(g.desc)}</p>`:""}${g.pj.map(p=>`<div class="pj${p.best?" best":""}">${p.best?'<div class="tag">대표 프로젝트</div>':""}<div class="h"><h3>${esc(p.n)}</h3><span>${esc(p.per)}</span></div>${p.c||p.tm?`<div class="who">${esc([p.c,p.tm].filter(Boolean).join(" · "))}</div>`:""}${p.lead?`<p style="margin:8px 0 0">${esc(p.lead)}</p>`:""}<ul>${p.b.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="stk">${esc(p.st)}</div></div>`).join("")}</section>`).join("");
 }
 </script>
