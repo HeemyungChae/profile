@@ -4,277 +4,127 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>풀스택 개발자 포트폴리오</title>
-<meta name="claude:search" content="풀스택 웹 개발자의 경력 포트폴리오 페이지. 핵심 역량, 현재 프로젝트, 연도별 타임라인, 대표 프로젝트, 쿼리 튜닝·교착 상태 해결 같은 문제 해결 사례, 프로젝트별 팀 규모·담당 비중·성과를 이력서처럼 정리했다. Spring Boot, MyBatis, React, Swift, AWS, Azure CI/CD, MySQL·MSSQL·Oracle 경험을 담은 개인 페이지.">
+<meta name="claude:search" content="풀스택 웹 개발자가 직접 정리한 이력서형 포트폴리오. 소개, 기술 스택, 회사·프로젝트별 경력, 문제 해결 경험을 한 단으로 읽기 좋게 적었다. Spring Boot, MyBatis, React, Swift, MySQL·MSSQL·Oracle 경험을 담은 README 스타일 개인 페이지.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <style>
-:root{color-scheme:light;--bg:#ffffff;--soft:#f3f5f7;--ink:#111418;--mute:#4a525a;--line:#dde2e7;--acc:#1f5fd6;--acc-soft:#e8f0fd;--red:#d9381e;--gray:#8b959e}
+:root{color-scheme:light;--ink:#1d1f22;--mute:#6b7178;--line:#e6e8eb;--link:#2f6fdb;--mark:#fff4c2}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Pretendard,system-ui,sans-serif;overflow-x:clip;word-break:keep-all;-webkit-font-smoothing:antialiased}
-h1,h2,h3,h4,p{margin:0}
-h1{font-size:clamp(30px,4.2vw,46px);line-height:1.25;font-weight:800;letter-spacing:-.02em}
-h2{font-size:clamp(24px,2.8vw,32px);line-height:1.3;font-weight:800;letter-spacing:-.01em;margin-bottom:8px}
-h3{font-size:19px;line-height:1.4;font-weight:700}
-ul{margin:0;padding:0;list-style:none}
-.band{padding:clamp(40px,6vw,80px) max(5vw,16px)}
-.wrap{max-width:1080px;margin:0 auto}
-.sub{color:var(--mute);font-size:16px;margin-bottom:28px}
-nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;gap:4px 24px;align-items:center;padding:10px max(5vw,16px);flex-wrap:wrap;max-width:none}
-nav b{font-size:17px;margin-right:auto}
-nav a{text-decoration:none;color:var(--mute);font-size:15px;font-weight:500;padding:8px 0}
-nav a:hover,nav a:focus-visible{color:var(--acc)}
-.hero{background:var(--soft);border-bottom:1px solid var(--line)}
-.pos{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
-.pos span{font-size:15px;font-weight:700;padding:6px 14px;border-radius:999px;background:#fff;border:1.5px solid var(--line);color:var(--mute)}
-.pos span:first-child{background:var(--acc);border-color:var(--acc);color:#fff}
-.hero p.lead{font-size:18px;color:var(--mute);max-width:42em;margin-top:18px}
-.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:36px}
-.figs div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px}
-.figs b{display:block;font-size:clamp(28px,3.4vw,38px);line-height:1.1;font-weight:800;color:var(--acc)}
-.figs span{display:block;color:var(--mute);font-size:15px;margin-top:6px;line-height:1.4}
-.core{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.core div{border:1px solid var(--line);border-radius:12px;padding:22px 24px;border-top:4px solid var(--acc)}
-.core p{font-size:16px;color:var(--mute);margin-top:8px}
-.core small{display:block;font-size:14px;color:var(--acc);font-weight:600;margin-top:12px}
-.nowg,.tsg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.nowg>div,.tsg>div{border:1px solid var(--line);border-radius:12px;padding:22px 24px}
-.nowg h3{margin-bottom:8px}
-.nowg ul,.tsg ul{display:grid;gap:4px}
-.nowg li,.tsg li{position:relative;padding-left:16px;font-size:16px;color:var(--mute)}
-.nowg li::before,.tsg li::before{content:"";position:absolute;left:2px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--acc)}
-.nowg li b,.tsg li b{color:var(--ink)}
-.st{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.st span{font-size:13px;font-weight:600;padding:2px 9px;border-radius:5px;background:var(--soft)}
-.tsg>div{background:var(--soft);border:0}
-.tsg h3{font-size:17px;margin-bottom:8px}
-.tsg .pr{font-size:15px;color:var(--mute);margin-bottom:8px}
-.tl{border:1px solid var(--line);border-radius:12px;padding:22px clamp(14px,2.5vw,28px)}
-.axis,.row{display:grid;grid-template-columns:15em minmax(0,1fr);gap:16px;align-items:center}
-.row{padding:7px 0;border-top:1px solid var(--soft)}
-.row .l{font-size:15px;line-height:1.35}
-.row .l small{display:block;color:var(--mute);font-size:13px}
-.row.star .l{font-weight:700}
-.trk{position:relative;height:22px}
-.bar{position:absolute;top:3px;bottom:3px;border-radius:4px;background:var(--acc)}
-.bar.solo{background:var(--red)}.bar.ops{background:var(--gray)}.bar.react{background:#fff;border:2.5px solid var(--acc)}
-.ticks{position:relative;height:24px;font-size:14px;color:var(--mute);font-weight:600}
-.ticks i{position:absolute;font-style:normal;transform:translateX(-50%)}
-.gl{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
-.key{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px;font-size:14px;color:var(--mute)}
-.key em{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}
-.feat{background:var(--soft);border-block:1px solid var(--line)}
-.kick{display:inline-block;font-size:14px;font-weight:700;color:var(--acc);background:var(--acc-soft);padding:4px 10px;border-radius:6px;margin-bottom:12px}
-.fgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(20px,3vw,32px);margin-top:28px}
-.facts{display:grid;grid-template-columns:5em minmax(0,1fr);gap:12px 16px;font-size:16px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 24px;align-content:start;margin:0}
-.facts dt{color:var(--mute)}.facts dd{margin:0;font-weight:600}
-.facts dd.big{color:var(--acc);font-size:20px;font-weight:800}
-.parts{display:grid;gap:12px}
-.parts div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px}
-.parts ul{margin-top:8px;display:grid;gap:4px}
-.parts li,.what li{position:relative;padding-left:16px;font-size:16px;color:var(--mute)}
-.parts li::before,.what li::before{content:"";position:absolute;left:2px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--acc)}
-.parts li b,.what li b{color:var(--ink);font-weight:700}
-.road{margin-top:36px}
-.road h3{margin-bottom:16px}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;list-style:none;padding:0;margin:0}
-.steps li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
-.steps li b{display:block;font-size:14px;color:var(--mute);font-weight:600}
-.steps li span{display:block;font-size:16px;font-weight:700;margin-top:4px;line-height:1.4}
-.steps li.on{border:2px solid var(--acc);background:var(--acc-soft)}
-.steps li.on b{color:var(--acc)}
-.sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.sk div{border:1px solid var(--line);border-radius:12px;padding:20px 22px}
-.sk h3{font-size:16px;color:var(--mute);font-weight:600;margin-bottom:12px}
-.sk ul{display:flex;flex-direction:column;gap:8px}
-.sk li{font-size:17px;font-weight:700}
-.sk li small{font-weight:500;color:var(--mute);font-size:14px;margin-left:6px}
-.plist{border-top:2px solid var(--ink)}
-.plist>li{display:grid;grid-template-columns:11em minmax(0,1fr) 7.5em;gap:8px 24px;padding:22px 4px;border-bottom:1px solid var(--line);align-items:start}
-.plist>li.star{background:var(--acc-soft)}
-.when{font-size:15px;font-weight:600;line-height:1.5}
-.when small{display:block;color:var(--mute);font-weight:400;font-size:14px}
-.what h3{font-size:18px}
-.what .c{font-size:15px;color:var(--acc);font-weight:600;margin-top:2px}
-.what .c span{color:var(--mute);font-weight:500}
-.what ul{margin-top:8px;display:grid;gap:3px}
-.what .st{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.what .st span{font-size:13px;font-weight:600;padding:2px 9px;border-radius:5px;background:var(--soft)}
-.tag{justify-self:end;font-size:14px;font-weight:700;padding:4px 10px;border-radius:6px;background:var(--acc-soft);color:var(--acc);white-space:nowrap}
-.tag.solo{background:#fdecea;color:var(--red)}.tag.ops{background:var(--soft);color:var(--mute)}.tag.react{background:#fff;color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc)}
-.plist>li.star .tag{background:#fff}
-footer{padding:24px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1px solid var(--line);text-align:center}
-@media(max-width:900px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.core,.fgrid,.nowg,.tsg{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){
- .sk{grid-template-columns:repeat(2,minmax(0,1fr))}
- .axis,.row{grid-template-columns:8.5em minmax(0,1fr);gap:10px}.row .l{font-size:14px}.row .l small{display:none}
- .plist>li{grid-template-columns:minmax(0,1fr)}.tag{justify-self:start;grid-row:1}
- .steps{grid-template-columns:minmax(0,1fr)}
-}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.75 Pretendard,system-ui,sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
+main{max-width:760px;margin:0 auto;padding:72px 20px 96px}
+h1{font-size:34px;line-height:1.3;margin:0 0 6px;font-weight:800;letter-spacing:-.02em}
+h2{font-size:22px;margin:64px 0 20px;padding-bottom:8px;border-bottom:2px solid var(--ink);font-weight:800}
+h3{font-size:18px;margin:0;font-weight:700}
+p{margin:0 0 12px}
+ul{margin:6px 0 0;padding-left:20px}
+li{margin:3px 0}
+li::marker{color:#b4b9be}
+a{color:var(--link)}
+.role{font-size:18px;color:var(--mute);margin-bottom:28px}
+.intro p{font-size:17px}
+mark{background:linear-gradient(transparent 55%,var(--mark) 55%);color:inherit;padding:0 1px}
+.want{margin-top:20px;font-size:15px;color:var(--mute)}
+.want b{color:var(--ink)}
+.skills{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:6px 16px;margin:0}
+.skills dt{color:var(--mute);font-size:15px;padding-top:1px}
+.skills dd{margin:0}
+.co{margin-top:40px}
+.co:first-of-type{margin-top:0}
+.co>header{display:flex;justify-content:space-between;align-items:baseline;gap:4px 16px;flex-wrap:wrap;margin-bottom:6px}
+.co>header h3{font-size:20px}
+.co>header span{color:var(--mute);font-size:15px}
+.co>p{color:var(--mute);font-size:15px}
+.pj{padding:16px 0 18px;border-top:1px solid var(--line)}
+.pj:first-of-type{border-top:0}
+.pj .h{display:flex;justify-content:space-between;align-items:baseline;gap:2px 16px;flex-wrap:wrap}
+.pj .h span{color:var(--mute);font-size:14px;white-space:nowrap}
+.pj .who{color:var(--mute);font-size:14px;margin-top:2px}
+.pj .stk{color:var(--mute);font-size:14px;margin-top:8px}
+.pj .stk::before{content:"사용 기술  ";white-space:pre;color:#9aa0a6}
+.best{background:#f7f8fa;border-radius:8px;padding:18px 20px;border-top:0;margin:8px 0}
+.best .tag{font-size:13px;color:#b55a00;font-weight:700;margin-bottom:2px}
+.ts{margin-bottom:28px}
+.ts h3{font-size:17px;margin-bottom:6px}
+.ts p{margin:0;color:#3d4247}
+.ts .k{color:var(--mute);font-size:14px;margin-right:6px}
+footer{margin-top:72px;color:var(--mute);font-size:14px}
+@media(max-width:560px){main{padding-top:48px}h1{font-size:28px}.skills{grid-template-columns:minmax(0,1fr);gap:0}.skills dd{margin-bottom:10px}}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>풀스택 개발자 포트폴리오</b><a href="#core">핵심 역량</a><a href="#now">현재 프로젝트</a><a href="#timeline">타임라인</a><a href="#featured">대표 프로젝트</a><a href="#trouble">문제 해결</a><a href="#skills">기술</a><a href="#projects">전체 프로젝트</a></div></nav>
+<main>
 
-<header class="band hero"><div class="wrap">
-  <div class="pos"><span>희망 1순위 · 풀스택</span><span>희망 2순위 · 백엔드</span></div>
-  <h1>백엔드부터 화면까지 직접 만드는<br>6년 차 풀스택 개발자입니다</h1>
-  <p class="lead">Spring Boot와 MyBatis 기반으로 ERP 연동 API, 권한 체계, 보안 기능을 설계하고 화면까지 완성해 왔습니다. 쿼리 튜닝과 교착 상태 해결 같은 운영 이슈도 직접 다뤘습니다. 지금은 SK렌터카 본사에서 React로 예약·결제 모바일 페이지를 개발하고 있습니다.</p>
-  <div class="figs">
-    <div><b>13개</b><span>참여 프로젝트</span></div>
-    <div><b>6년+</b><span>개발 경력<br>2018.11 ~ 현재</span></div>
-    <div><b>3건</b><span>단독 개발<br>(담당 비중 100%)</span></div>
-    <div><b>5건</b><span>한일시멘트 시스템<br>연속 참여</span></div>
-  </div>
-</div></header>
+<h1>풀스택 개발자 포트폴리오</h1>
+<div class="role">Java · Spring Boot 기반 웹 개발 6년 차</div>
 
-<section class="band" id="core"><div class="wrap">
-  <h2>핵심 역량</h2>
-  <p class="sub">여러 프로젝트에서 반복해서 맡아 온 일입니다.</p>
-  <div class="core">
-    <div><h3>ERP 연동 API 설계</h3><p>ERP 원천 데이터를 조회·가공해 주문, 출하, 자재 업무에 맞는 API로 제공합니다.</p><small>영업정보시스템 · 비대면출하시스템</small></div>
-    <div><h3>권한·보안 설계</h3><p>사용자 유형별 로그인과 권한을 분리하고, 개인정보 암호화와 첨부파일 위변조 방지를 구현했습니다.</p><small>혼화제 사업부 확장 · 우덕재단</small></div>
-    <div><h3>수기 업무 자동화</h3><p>운반비 정산, 운송 기사 배정처럼 손으로 하던 업무를 시스템으로 옮겼습니다.</p><small>성우쏠라이트 WMS · 비대면출하시스템</small></div>
-  </div>
-</div></section>
+<section class="intro">
+  <p>2018년부터 기업용 웹 시스템을 만들어 왔습니다. SI 프로젝트 특성상 API 설계부터 화면 개발, 배포까지 혼자 끝까지 맡는 경우가 많았고, 그러다 보니 자연스럽게 풀스택으로 일하게 됐습니다.</p>
+  <p>가장 오래 붙잡고 있던 건 한일시멘트 시스템입니다. 2021년 영업정보시스템을 처음 만든 뒤로 iOS 앱, 사업부 확장, 비대면출하시스템까지 <mark>3년 9개월 동안 5개 프로젝트</mark>를 이어서 맡았습니다. ERP 데이터를 다루면서 쿼리 튜닝이나 교착 상태 같은 운영 문제도 직접 부딪혀 봤습니다.</p>
+  <p>지금은 SK렌터카 본사에서 React로 영문 사이트의 예약·결제 화면을 만들고 있습니다.</p>
+  <div class="want">희망 포지션 &nbsp;<b>풀스택</b> (1지망) · <b>백엔드</b> (2지망)</div>
+</section>
 
-<section class="band now" id="now" style="padding-top:0"><div class="wrap">
-  <h2>현재 프로젝트 · SK렌터카</h2>
-  <p class="sub">2026년 4월부터 SK렌터카 본사에 파견되어 React로 고객용 서비스를 개발하고 있습니다. Git, Azure CI/CD, Jira, Datadog을 쓰는 사내 개발 프로세스 안에서 일합니다.</p>
-  <div class="nowg">
-    <div><span class="kick">2026.06 ~ 진행 중</span><h3>영문닷컴 모바일 프론트엔드</h3><ul>
-      <li>차량 조회, 예약, 예약 조회, 결제까지 <b>모바일 페이지 전체</b> 개발</li>
-      <li><b>대한항공 제휴</b> 개발: 제휴사 코드 기반 할인 적용</li>
-      <li><b>GTM·Amplitude 이벤트 트래킹</b> 설계·구현으로 마케팅 데이터 수집 지원</li>
-    </ul><div class="st"><span>React</span><span>GTM</span><span>Amplitude</span><span>Azure CI/CD</span></div></div>
-    <div><span class="kick">2026.04 ~ 진행 중</span><h3>SLA 프로젝트</h3><ul>
-      <li><b>사고정비 QR 페이지</b> 개발: QR로 바로 접속하는 사고·정비 접수 화면</li>
-      <li>Datadog 모니터링, k9s로 운영 환경 확인 및 이슈 대응</li>
-    </ul><div class="st"><span>React</span><span>Datadog</span><span>k9s</span><span>Jira</span></div></div>
-  </div>
-</div></section>
+<h2>기술</h2>
+<dl class="skills">
+  <dt>Backend</dt><dd>Java, Spring Boot, MyBatis, ASP(유지보수)</dd>
+  <dt>Frontend</dt><dd>React, JSP, Thymeleaf, GTM · Amplitude</dd>
+  <dt>Database</dt><dd>Oracle, MSSQL, MySQL — 쿼리 튜닝, 프로시저</dd>
+  <dt>Server</dt><dd>Tomcat, AWS, Azure CI/CD, Datadog, k9s</dd>
+  <dt>Mobile</dt><dd>Swift (iOS 웹뷰 앱)</dd>
+  <dt>협업</dt><dd>Git, Jira, Confluence, Slack (SK렌터카) · SVN, 직접 배포 (SI 프로젝트)</dd>
+</dl>
 
-<section class="band" id="timeline" style="padding-top:0"><div class="wrap">
-  <h2>경력 타임라인</h2>
-  <p class="sub">2018년부터 지금까지 참여한 프로젝트입니다. 기간이 겹치는 항목은 함께 진행했습니다.</p>
-  <div class="tl">
-    <div class="axis"><span></span><div class="ticks" id="ticks"></div></div>
-    <div id="rows"></div>
-    <div class="key"><span><em style="background:var(--acc)"></em>풀스택 개발</span><span><em style="background:var(--red)"></em>단독 개발</span><span><em style="background:var(--gray)"></em>유지보수</span><span><em style="border:2.5px solid var(--acc)"></em>React 개발 (진행 중)</span></div>
-  </div>
-</div></section>
+<h2>경력</h2>
+<div id="career"></div>
 
-<section class="band feat" id="featured"><div class="wrap">
-  <span class="kick">대표 프로젝트</span>
-  <h2>비대면출하시스템</h2>
-  <p class="sub" style="margin-bottom:0">한일시멘트의 출하 주문부터 운송 기사 배정까지 이어지는 업무를 비대면으로 처리하는 시스템입니다. 4명 중 가장 큰 비중인 60%를 맡아 핵심 기능과 API 대부분을 개발했습니다.</p>
-  <div class="fgrid">
-    <dl class="facts">
-      <dt>고객사</dt><dd>한일시멘트</dd>
-      <dt>기간</dt><dd>2024.04 ~ 2025.03 (1년)</dd>
-      <dt>팀 구성</dt><dd>개발 4명</dd>
-      <dt>담당 비중</dt><dd class="big">60%</dd>
-      <dt>기술</dt><dd>Spring Boot, MyBatis, Thymeleaf, Swift</dd>
-    </dl>
-    <div class="parts">
-      <div><h3>출하·배차 백엔드</h3><ul>
-        <li><b>시멘트 출하 조회·등록</b> 기능 설계 및 개발</li>
-        <li><b>운송 기사 배정</b> 로직 개발로 배차 업무 전산화</li>
-        <li>ERP 데이터를 조회·가공해 다시 제공하는 <b>연동 API 다수 개발</b></li>
-      </ul></div>
-      <div><h3>운송 기사 전용 앱</h3><ul>
-        <li>기사용 모바일 웹 화면 <b>100% 단독 개발</b></li>
-        <li>iOS 웹뷰 앱(Swift) <b>단독 개발</b>로 현장에서 바로 사용</li>
-      </ul></div>
-    </div>
-  </div>
-  <div class="road">
-    <h3>같은 고객사에서 이어진 프로젝트</h3>
-    <ol class="steps" id="steps"></ol>
-  </div>
-</div></section>
+<h2>문제 해결 기록</h2>
+<div class="ts">
+  <h3>LEFT JOIN 여러 개 걸린 조회 쿼리가 느렸던 문제</h3>
+  <p>ERP 데이터를 여러 테이블에서 끌어오는 조회 화면이 점점 느려졌습니다. 실행 계획을 보고 조인 컬럼에 인덱스를 추가했고, 중첩된 서브쿼리는 WITH 절로 풀어서 다시 썼습니다. 결과적으로 화면 응답이 눈에 띄게 빨라졌습니다.</p>
+</div>
+<div class="ts">
+  <h3>쿼리 하나 고치려고 전체 배포하던 문제</h3>
+  <p>조회 조건이 자주 바뀌는 업무였는데, 쿼리를 조금만 손대도 애플리케이션을 다시 배포해야 했습니다. 자주 바뀌는 로직을 프로시저로 옮겨서 DB 쪽만 수정하면 되도록 바꿨고, 처리 속도도 같이 좋아졌습니다.</p>
+</div>
+<div class="ts">
+  <h3>동시 요청에서 생긴 교착 상태(Deadlock)</h3>
+  <p>같은 데이터에 요청이 동시에 몰릴 때 교착 상태가 발생했습니다. 어느 지점에서 잠금이 걸리는지, 트랜잭션 순서가 어떻게 엇갈리는지 추적해서 원인을 찾았고, 트랜잭션 처리 방식을 조정해 해결했습니다.</p>
+</div>
+<div class="ts">
+  <h3>외부 접수 시스템의 개인정보 · 첨부파일 보안</h3>
+  <p>우덕재단 공모전 접수는 외부 사람이 개인정보와 파일을 올리는 시스템이라 보안을 신경 썼습니다. 비밀번호와 개인정보는 SHA-256 단방향 암호화로 저장했고, 첨부파일은 파일명을 암호화해 저장한 뒤 다운로드할 때만 원래 이름으로 돌려줬습니다. 확장자 검증을 넣어 실행 파일 같은 악성 업로드도 막았습니다.</p>
+</div>
+<div class="ts">
+  <h3>공통 코드 설계</h3>
+  <p>시스템 전반에서 쓰는 코드값을 공통 코드로 묶어, 새 코드가 생겨도 한 곳에서 관리할 수 있게 구조를 잡았습니다.</p>
+</div>
 
-<section class="band" id="trouble"><div class="wrap">
-  <h2>문제 해결 경험</h2>
-  <p class="sub">운영 중인 시스템에서 직접 원인을 찾고 개선한 사례입니다.</p>
-  <div class="tsg">
-    <div><h3>다중 조인 쿼리 성능 개선</h3><p class="pr">LEFT JOIN이 여러 겹 걸린 조회 쿼리가 느려 화면 응답이 지연되었습니다.</p><ul>
-      <li>실행 계획을 분석해 <b>조인 컬럼에 인덱스</b>를 설계했습니다</li>
-      <li><b>WITH 절(CTE)</b>로 쿼리 구조를 재작성해 조회 속도를 개선했습니다</li>
-    </ul></div>
-    <div><h3>프로시저 분리로 배포 부담 축소</h3><p class="pr">쿼리를 조금만 고쳐도 애플리케이션 전체를 다시 배포해야 했습니다.</p><ul>
-      <li>자주 바뀌는 업무 쿼리를 <b>프로시저로 분리</b>해 수정 시 <b>재배포를 최소화</b>했습니다</li>
-      <li>DB 안에서 처리하도록 바꿔 처리 속도 이슈도 함께 개선했습니다</li>
-    </ul></div>
-    <div><h3>교착 상태(Deadlock) 해결</h3><p class="pr">동시에 들어오는 요청이 같은 데이터를 잠그며 교착 상태가 발생했습니다.</p><ul>
-      <li>잠금 발생 지점과 트랜잭션 순서를 <b>원인 분석</b>했습니다</li>
-      <li>트랜잭션 처리 방식을 조정해 <b>교착 상태를 해소</b>했습니다</li>
-    </ul></div>
-    <div><h3>보안 강화와 공통 코드 설계</h3><p class="pr">개인정보와 첨부파일을 다루는 외부 접수 시스템이라 보안이 중요했습니다.</p><ul>
-      <li>비밀번호·개인정보에 <b>SHA-256 단방향 암호화</b> 적용</li>
-      <li>첨부파일은 <b>파일명을 암호화해 저장</b>하고, 내려받을 때 원래 이름으로 복원</li>
-      <li><b>확장자 검증</b>으로 악성 파일 업로드 차단</li>
-      <li>시스템 전반에서 쓰는 <b>공통 코드 체계</b>를 설계해 코드값 관리를 일원화</li>
-    </ul></div>
-  </div>
-</div></section>
-
-<section class="band" id="skills" style="padding-top:0"><div class="wrap">
-  <h2>사용 기술</h2>
-  <p class="sub">실무 프로젝트에서 사용한 기술입니다.</p>
-  <div class="sk" id="sk"></div>
-</div></section>
-
-<section class="band" id="projects" style="padding-top:0"><div class="wrap">
-  <h2>전체 프로젝트</h2>
-  <p class="sub">최신순으로 정리했습니다.</p>
-  <ul class="plist" id="list"></ul>
-</div></section>
-
-<footer>2026년 12월 기준</footer>
+<footer>마지막 수정 2026.12</footer>
+</main>
 
 <script>
 {
-const P=[
- {n:"스마트빌 프로젝트 운영 및 개발",c:"비즈니스온커뮤니케이션",s:"2018-11",e:"2019-11",r:"ops",st:["Spring Boot","JSP","Thymeleaf"],b:["스마트빌 서비스 유지보수 및 기능 개발"]},
- {n:"영업정보시스템 구축",c:"한일시멘트",s:"2021-07",e:"2022-06",r:"full",tm:"4명 · 담당 50%",st:["Spring Boot","MyBatis","JSP","Tomcat"],h:"영업정보시스템 구축",b:["한일시멘트 <b>ERP 연동 API</b> 설계·개발 (주문 조회·등록, 자재 등록 등)","ERP 원천 데이터를 업무 요건에 맞게 <b>조회·가공하는 쿼리</b> 설계"]},
- {n:"도서관리시스템 구축",c:"한일홀딩스",s:"2022-06",e:"2023-12",r:"full",tm:"2명 · 담당 50%",st:["Spring Boot","MyBatis","Thymeleaf","네이버 도서 API"],b:["<b>네이버 도서 API</b> 연동으로 도서 정보 자동 조회","조회 수·리뷰 기반 <b>추천 도서 API</b> 설계"]},
- {n:"공식 홈페이지·공모전 접수 시스템",c:"우덕재단",s:"2023-01",e:"2023-03",r:"full",tm:"3명 · 담당 30%",st:["Spring Boot","MyBatis","Thymeleaf","Tomcat","AWS"],b:["공모전 <b>온라인 접수 기능 전체</b> 개발","개인정보 <b>SHA-256 암호화</b>, 첨부파일 <b>파일명 암호화·확장자 검증</b>으로 위변조 방지"]},
- {n:"영업정보시스템 iOS 웹뷰 앱",c:"한일시멘트",s:"2023-03",e:"2023-05",r:"solo",tm:"단독 · 담당 100%",st:["Swift","WebView"],h:"iOS 웹뷰 앱 단독 개발",b:["주문 시스템을 iOS 웹뷰 앱으로 단독 개발"]},
- {n:"재고관리시스템",c:"",s:"2021-08",e:"2023-12",r:"ops",st:["ASP"],b:["재고관리시스템 유지보수 및 기능 개발"]},
- {n:"영업정보시스템 혼화제 사업부 추가 개발",c:"한일시멘트",s:"2023-12",e:"2024-04",r:"solo",tm:"단독 · 담당 100%",st:["Spring Boot","MyBatis","Tomcat"],h:"혼화제 사업부 단독 확장",b:["사용자 유형별 <b>로그인 로직 분리</b> 및 <b>권한 체계</b> 설계","권한별 조회·등록 기능 개발로 신규 사업부 업무 확장"]},
- {n:"비대면출하시스템",c:"한일시멘트",s:"2024-04",e:"2025-03",r:"full",tm:"4명 · 담당 60%",st:["Spring Boot","MyBatis","Thymeleaf"],h:"비대면출하시스템",star:1,b:["시멘트 <b>출하 조회·등록</b>, <b>운송 기사 배정</b> 기능 개발","운송 기사 전용 앱 화면 <b>100% 단독 개발</b>","ERP 데이터 조회·가공 <b>연동 API 다수 개발</b>"]},
- {n:"비대면출하시스템 iOS 웹뷰 앱",c:"한일시멘트",s:"2024-04",e:"2025-03",r:"solo",tm:"단독 · 담당 100%",st:["Swift","WebView"],star:1,b:["운송 기사용 iOS 웹뷰 앱 단독 개발"]},
- {n:"채용 시스템 구축",c:"유베이스",s:"2025-01",e:"2025-04",r:"full",tm:"2명 · 담당 50%",st:["Spring Boot","MyBatis","MSSQL","Tomcat","AWS"],b:["유베이스 그룹사 <b>채용 페이지</b> 풀스택 개발","메인, 로그인·회원가입, 마이페이지 등 <b>공고 조회·지원을 제외한 전 기능</b> 개발"]},
- {n:"성우쏠라이트 WMS 구축",c:"현대성우쏠라이트",s:"2025-05",e:"2026-04",r:"full",tm:"6명 · 담당 20%",st:["Spring Boot","MyBatis","MySQL","Tomcat"],b:["수기로 관리하던 <b>기사 운반비 정산 자동화</b> 기능 개발","운반비 조회 기능 개발로 정산 업무 <b>전면 전산화</b>"]},
- {n:"SLA 프로젝트",c:"SK렌터카",s:"2026-04",e:"",r:"react",tm:"본사 파견",st:["React","Git","Azure CI/CD","Datadog","k9s","Jira"],b:["<b>사고정비 QR 페이지</b> 개발","Datadog·k9s로 운영 환경 모니터링 및 이슈 대응"]},
- {n:"영문닷컴 모바일 프론트엔드 개발",c:"SK렌터카",s:"2026-06",e:"",r:"react",tm:"본사 파견",st:["React","GTM","Amplitude","Git","Azure CI/CD"],b:["조회·예약·예약 조회·결제 <b>모바일 페이지 전체</b> 개발","<b>대한항공 제휴</b> 코드 할인 기능, <b>GTM·Amplitude 이벤트 트래킹</b> 구현"]}
+const C=[
+ {co:"SK렌터카",note:"본사 파견",per:"2026.04 ~ 현재",desc:"Git · Azure CI/CD · Jira 기반의 사내 개발 프로세스에서 작업 중입니다.",pj:[
+  {n:"영문닷컴 모바일 프론트엔드",per:"2026.06 ~ 진행 중",b:["차량 조회, 예약, 예약 조회, 결제 등 모바일 페이지 전체 개발","대한항공 제휴 코드 할인 기능 개발","GTM · Amplitude 이벤트 트래킹 작업"],st:"React, GTM, Amplitude"},
+  {n:"SLA 프로젝트",per:"2026.04 ~ 진행 중",b:["사고정비 QR 페이지 개발","Datadog, k9s로 운영 환경 확인 및 이슈 대응"],st:"React, Datadog, k9s"}
+ ]},
+ {co:"SI 프로젝트",note:"",per:"2021.07 ~ 2026.04",desc:"여러 고객사의 시스템을 구축하고 운영했습니다. 형상관리는 SVN, 배포는 직접 했습니다.",pj:[
+  {n:"성우쏠라이트 WMS 구축",c:"현대성우쏠라이트",per:"2025.05 ~ 2026.04",tm:"6명 중 20%",b:["손으로 정리하던 기사 운반비 정산을 자동 계산되도록 개발","운반비 조회 기능 개발"],st:"Spring Boot, MyBatis, MySQL, Tomcat"},
+  {n:"채용 시스템 구축",c:"유베이스",per:"2025.01 ~ 2025.04",tm:"2명 중 50%",b:["유베이스 그룹사 채용 페이지 풀스택 개발","메인, 로그인, 회원가입, 마이페이지 등 공고 조회·지원을 제외한 기능 전반 담당"],st:"Spring Boot, MyBatis, MSSQL, Tomcat, AWS"},
+  {n:"비대면출하시스템",c:"한일시멘트",per:"2024.04 ~ 2025.03",tm:"4명 중 60%",best:1,lead:"시멘트 출하 주문부터 운송 기사 배정까지 비대면으로 처리하는 시스템입니다. 팀에서 가장 많은 부분을 맡았습니다.",b:["시멘트 출하 조회·등록, 운송 기사 배정 기능 개발","운송 기사 전용 모바일 화면 전부 단독 개발","ERP 데이터를 조회·가공해 다시 내려주는 API 다수 개발","기사용 iOS 웹뷰 앱(Swift) 단독 개발"],st:"Spring Boot, MyBatis, Thymeleaf, Swift"},
+  {n:"영업정보시스템 혼화제 사업부 추가 개발",c:"한일시멘트",per:"2023.12 ~ 2024.04",tm:"단독",b:["사용자 유형별로 로그인 로직을 나누고 권한 체계 재설계","권한에 따라 조회·등록이 달라지도록 기능 개발"],st:"Spring Boot, MyBatis, Tomcat"},
+  {n:"영업정보시스템 iOS 웹뷰 앱",c:"한일시멘트",per:"2023.03 ~ 2023.05",tm:"단독",b:["주문 시스템을 iOS 웹뷰 앱으로 개발"],st:"Swift"},
+  {n:"공식 홈페이지 · 공모전 접수 시스템",c:"우덕재단",per:"2023.01 ~ 2023.03",tm:"3명 중 30%",b:["공모전 온라인 접수 기능 전체 개발","개인정보 암호화(SHA-256), 첨부파일 파일명 암호화 및 확장자 검증"],st:"Spring Boot, MyBatis, Thymeleaf, Tomcat, AWS"},
+  {n:"도서관리시스템 구축",c:"한일홀딩스",per:"2022.06 ~ 2023.12",tm:"2명 중 50%",b:["네이버 도서 API 연동으로 도서 정보 조회","조회 수와 리뷰를 기준으로 한 추천 도서 API 설계"],st:"Spring Boot, MyBatis, Thymeleaf"},
+  {n:"재고관리시스템",per:"2021.08 ~ 2023.12",tm:"유지보수",b:["재고관리시스템 유지보수 및 기능 개발"],st:"ASP"},
+  {n:"영업정보시스템 구축",c:"한일시멘트",per:"2021.07 ~ 2022.06",tm:"4명 중 50%",b:["한일시멘트 ERP와 연동되는 API 개발 (주문 조회·등록, 자재 등록 등)","ERP 원본 데이터를 업무에 맞게 가공하는 쿼리 작성"],st:"Spring Boot, MyBatis, JSP, Tomcat"}
+ ]},
+ {co:"비즈니스온커뮤니케이션",note:"",per:"2018.11 ~ 2019.11",desc:"",pj:[
+  {n:"스마트빌 운영 및 개발",per:"2018.11 ~ 2019.11",tm:"유지보수",b:["스마트빌 서비스 유지보수 및 기능 개발"],st:"Spring Boot, JSP, Thymeleaf"}
+ ]}
 ];
-const R={full:"풀스택 개발",solo:"단독 개발",ops:"유지보수",react:"React 개발"};
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
-const m=v=>{const[y,mo]=v.split("-").map(Number);return (y-2018)*12+mo-11};
-const NOW="2026-12",span=m(NOW)+1;
-const fmt=v=>v.replace("-",".");
-const per=p=>fmt(p.s)+" ~ "+(p.e?fmt(p.e):"진행 중");
-const len=p=>{const k=m(p.e||NOW)-m(p.s)+1,y=Math.floor(k/12),r=k%12;return [y?y+"년":"",r?r+"개월":""].filter(Boolean).join(" ")};
-const pc=v=>(v/span*100).toFixed(2)+"%";
-const Y=[2019,2020,2021,2022,2023,2024,2025,2026];
-document.getElementById("ticks").innerHTML=Y.map(y=>`<i style="left:${pc(m(y+"-01"))}">${y}</i>`).join("");
-const grid=Y.map(y=>`<span class="gl" style="left:${pc(m(y+"-01"))}"></span>`).join("");
-const S=P.slice().sort((a,b)=>a.s<b.s?-1:a.s>b.s?1:0);
-document.getElementById("rows").innerHTML=S.map(p=>{const a=m(p.s),b=m(p.e||NOW)+1;return `<div class="row${p.star?" star":""}" title="${esc(per(p))}"><div class="l">${esc(p.n)}<small>${esc(p.c||"")}${p.c?" · ":""}${esc(per(p))}</small></div><div class="trk">${grid}<span class="bar ${p.r==="full"?"":p.r}" style="left:${pc(a)};width:${pc(Math.max(b-a,1.5))}"></span></div></div>`}).join("");
-document.getElementById("steps").innerHTML=S.filter(p=>p.h).map(p=>`<li${p.star?' class="on"':""}><b>${esc(fmt(p.s))}</b><span>${esc(p.h)}</span></li>`).join("");
-const K=[
- ["백엔드",[["Java"],["Spring Boot"],["MyBatis"],["ASP","유지보수"]]],
- ["프론트엔드",[["React","2026~"],["JSP"],["Thymeleaf"],["GTM · Amplitude"]]],
- ["데이터베이스",[["MySQL"],["MSSQL"],["Oracle"],["쿼리 튜닝 · 프로시저"]]],
- ["서버·운영",[["Tomcat"],["AWS"],["Azure CI/CD"],["Datadog · k9s"]]],
- ["모바일",[["Swift","iOS 웹뷰"]]],
- ["형상관리·협업",[["Git","SK렌터카"],["SVN","SI 프로젝트"],["Jira · Confluence"],["Slack"]]]
-];
-document.getElementById("sk").innerHTML=K.map(([h,l])=>`<div><h3>${esc(h)}</h3><ul>${l.map(([a,b])=>`<li>${esc(a)}${b?`<small>${esc(b)}</small>`:""}</li>`).join("")}</ul></div>`).join("");
-/* b 항목은 이 파일에 직접 쓴 고정 문구라 <b> 강조 태그를 그대로 씀 */
-document.getElementById("list").innerHTML=S.slice().reverse().map(p=>`<li${p.star?' class="star"':""}><div class="when">${esc(per(p))}<small>${esc(len(p))}</small></div><div class="what"><h3>${esc(p.n)}</h3>${p.c||p.tm?`<div class="c">${esc(p.c)}${p.c&&p.tm?" · ":""}${p.tm?`<span>${esc(p.tm)}</span>`:""}</div>`:""}<ul>${p.b.map(x=>`<li>${x}</li>`).join("")}</ul><div class="st">${p.st.map(x=>`<span>${esc(x)}</span>`).join("")}</div></div><span class="tag ${p.r==="full"?"":p.r}">${R[p.r]}</span></li>`).join("");
+document.getElementById("career").innerHTML=C.map(g=>`<section class="co"><header><h3>${esc(g.co)}${g.note?` <span>· ${esc(g.note)}</span>`:""}</h3><span>${esc(g.per)}</span></header>${g.desc?`<p>${esc(g.desc)}</p>`:""}${g.pj.map(p=>`<div class="pj${p.best?" best":""}">${p.best?'<div class="tag">대표 프로젝트</div>':""}<div class="h"><h3>${esc(p.n)}</h3><span>${esc(p.per)}</span></div>${p.c||p.tm?`<div class="who">${esc([p.c,p.tm].filter(Boolean).join(" · "))}</div>`:""}${p.lead?`<p style="margin:8px 0 0">${esc(p.lead)}</p>`:""}<ul>${p.b.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="stk">${esc(p.st)}</div></div>`).join("")}</section>`).join("");
 }
 </script>
 </body>
